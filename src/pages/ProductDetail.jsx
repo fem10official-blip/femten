@@ -18,8 +18,6 @@ import { getReviewsByProduct, saveReview } from '../services/reviewService'
 import { trackPixelEvent } from '../services/metaPixel'
 import { supabase } from '../services/supabaseClient'
 
-const BASE_REVIEW_COUNT = 128
-
 const RATING_LABELS = {
   1: 'Poor',
   2: 'Fair',
@@ -120,7 +118,11 @@ function ProductDetailContent({ product }) {
 
   const gallery = product.gallery?.length ? product.gallery : [product.image]
   const displayImage = selectedImage || product.image
-  const totalReviewCount = BASE_REVIEW_COUNT + reviews.length
+  const totalReviewCount = reviews.length
+  const averageRating =
+    totalReviewCount > 0
+      ? (reviews.reduce((sum, r) => sum + r.rating, 0) / totalReviewCount).toFixed(1)
+      : null
 
   const handleAddToCart = () => {
     addToCart(product, quantity)
@@ -244,17 +246,33 @@ function ProductDetailContent({ product }) {
 
             {/* Rating + Blue Underlined Review Link */}
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
-              <div className="flex gap-0.5" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-gold text-gold" aria-hidden="true" />
-                ))}
+              <div
+                className="flex gap-0.5"
+                aria-label={averageRating ? `${averageRating} out of 5 stars` : 'No ratings yet'}
+              >
+                {Array.from({ length: 5 }).map((_, i) => {
+                  const filled = averageRating ? i < Math.round(Number(averageRating)) : false
+                  return (
+                    <Star
+                      key={i}
+                      className={[
+                        'h-4 w-4',
+                        filled ? 'fill-gold text-gold' : 'text-stone-300',
+                      ].join(' ')}
+                      aria-hidden="true"
+                    />
+                  )
+                })}
               </div>
+              {averageRating && (
+                <span className="text-xs font-semibold text-[#2C1810]">{averageRating}</span>
+              )}
               <button
                 type="button"
                 onClick={() => scrollToSection('reviews')}
                 className="text-sm font-medium text-blue-600 underline decoration-blue-600 underline-offset-2 hover:text-blue-800"
               >
-                ({totalReviewCount} customer reviews)
+                ({totalReviewCount} {totalReviewCount === 1 ? 'customer review' : 'customer reviews'})
               </button>
             </div>
 
@@ -534,7 +552,7 @@ function ProductDetailContent({ product }) {
               Customer Reviews ({reviews.length})
             </h2>
             <span className="rounded-full bg-cream px-3 py-1 text-xs font-medium text-stone-600">
-              {totalReviewCount} total verified &amp; community ratings
+              {averageRating ? `${averageRating} / 5 average rating` : 'No ratings yet'}
             </span>
           </div>
 

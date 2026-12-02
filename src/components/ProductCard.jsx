@@ -13,7 +13,7 @@ function ProductCard({
   priceValue,
   originalPriceLabel,
   badge,
-  reviewCount = 128,
+  reviewCount = 0,
 }) {
   const { addToCart, buyNow } = useCart()
   const [added, setAdded] = useState(false)
@@ -69,7 +69,7 @@ function ProductCard({
             to={`${productUrl}#reviews`}
             className="text-xs font-medium text-blue-600 underline decoration-blue-600 underline-offset-2 hover:text-blue-800"
           >
-            ({reviewCount} reviews)
+            ({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})
           </Link>
         </div>
 

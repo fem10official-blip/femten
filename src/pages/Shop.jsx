@@ -51,7 +51,7 @@ function Shop() {
             <ProductCard
               key={product.id}
               {...product}
-              reviewCount={128 + (reviewCounts[product.id] || 0)}
+              reviewCount={reviewCounts[product.id] || 0}
             />
           ))}
         </div>
