@@ -17,6 +17,7 @@ import {
 import { useCart } from '../context/CartContext'
 import { saveOrder } from '../services/orderService'
 import { sendOrderConfirmationEmail } from '../services/emailService'
+import { trackPixelEvent } from '../services/metaPixel'
 
 function CartDrawer() {
   const {
@@ -56,6 +57,12 @@ function CartDrawer() {
     if (!items.length) return
     setError('')
     setDrawerStep('checkout')
+    trackPixelEvent('InitiateCheckout', {
+      content_ids: items.map((item) => item.id),
+      num_items: totalItems,
+      value: totalPrice,
+      currency: 'PKR',
+    })
   }
 
   const handlePlaceOrder = async (e) => {
@@ -104,7 +111,14 @@ function CartDrawer() {
       // 2. Dispatch order confirmation email
       await sendOrderConfirmationEmail(order)
 
-      // 3. Clear cart & transition to confirmation screen
+      // 3. Track Purchase event & transition to confirmation screen
+      trackPixelEvent('Purchase', {
+        content_ids: order.items.map((item) => item.id),
+        content_type: 'product',
+        num_items: order.items.reduce((sum, item) => sum + item.quantity, 0),
+        value: order.totalPrice,
+        currency: 'PKR',
+      })
       setLastPlacedOrder(order)
       clearCart()
       setDrawerStep('success')

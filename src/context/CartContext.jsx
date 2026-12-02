@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { trackPixelEvent } from '../services/metaPixel'
 
 const CartContext = createContext(null)
 const STORAGE_KEY = 'fem10-cart'
@@ -46,12 +47,25 @@ export function CartProvider({ children }) {
     })
     setDrawerStep('cart')
     setIsOpen(true)
+    trackPixelEvent('AddToCart', {
+      content_ids: [product.id],
+      content_name: product.title,
+      content_type: 'product',
+      value: product.price * quantity,
+      currency: 'PKR',
+    })
   }
 
   const buyNow = (product, quantity = 1) => {
     addToCart(product, quantity)
     setDrawerStep('checkout')
     setIsOpen(true)
+    trackPixelEvent('InitiateCheckout', {
+      content_ids: [product.id],
+      num_items: quantity,
+      value: product.price * quantity,
+      currency: 'PKR',
+    })
   }
 
   const removeFromCart = (id) => {
