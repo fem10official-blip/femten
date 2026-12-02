@@ -3,11 +3,21 @@ import { useLocation } from 'react-router-dom'
 import { trackPixelEvent } from '../services/metaPixel'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const isFirstRender = useRef(true)
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    if (hash) {
+      const id = hash.slice(1)
+      window.setTimeout(() => {
+        const el = document.getElementById(id)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      }, 120)
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
 
     // Initial PageView is fired by index.html; fire on subsequent SPA route changes
     if (isFirstRender.current) {
@@ -15,7 +25,7 @@ function ScrollToTop() {
       return
     }
     trackPixelEvent('PageView')
-  }, [pathname])
+  }, [pathname, hash])
 
   return null
 }

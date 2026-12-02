@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Shop from './pages/Shop'
+import ProductDetail from './pages/ProductDetail'
 import Admin from './pages/Admin'
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/shop" element={<Shop />} />
+              <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/admin" element={<Admin />} />
             </Routes>
           </main>

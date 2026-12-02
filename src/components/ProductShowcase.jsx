@@ -68,22 +68,23 @@ function ProductShowcase() {
         ref={product.ref}
         className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-10 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-20"
       >
-        <div
+        <Link
+          to={`/product/${selectedProduct.id}`}
           className={[
-            'relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl bg-[#E8E0D4] shadow-[0_25px_60px_-20px_rgba(44,24,16,0.3)] ring-1 ring-[#2C1810]/10 transition-all duration-700 sm:max-w-md sm:rounded-3xl lg:max-w-md xl:max-w-lg',
+            'relative block mx-auto w-full max-w-sm overflow-hidden rounded-2xl bg-[#E8E0D4] shadow-[0_25px_60px_-20px_rgba(44,24,16,0.3)] ring-1 ring-[#2C1810]/10 transition-all duration-700 sm:max-w-md sm:rounded-3xl lg:max-w-md xl:max-w-lg group',
             product.visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
           ].join(' ')}
         >
           <img
             src={selectedProduct.image}
             alt={`${selectedProduct.title} — Femten`}
-            className="aspect-[4/5] w-full object-cover object-center transition-all duration-500"
+            className="aspect-[4/5] w-full object-cover object-center transition-all duration-500 group-hover:scale-105"
           />
           <div
             className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#2C1810]/25 to-transparent"
             aria-hidden="true"
           />
-        </div>
+        </Link>
 
         <div
           className={[
@@ -107,6 +108,13 @@ function ProductShowcase() {
             A quiet daily cleanse — time-tested botanicals that soften without stripping,
             made for hair you live in every day.
           </p>
+
+          <Link
+            to={`/product/${selectedProduct.id}#reviews`}
+            className="mt-2 inline-block text-sm font-medium text-blue-600 underline decoration-blue-600 underline-offset-2 hover:text-blue-800"
+          >
+            View product details &amp; customer reviews →
+          </Link>
 
           <div className="mt-7 grid grid-cols-3 gap-2 rounded-2xl border border-[#2C1810]/10 bg-white/60 px-2 py-4 sm:gap-4 sm:px-4 sm:py-5">
             {botanicals.map(({ name, note }) => (

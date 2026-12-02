@@ -4,24 +4,80 @@ export const MAIN_PRODUCT = {
   id: 'fem10-shampoo',
   title: 'Extra Gentle Daily Shampoo',
   description: 'Infused with Amla, Reetha, Shikakai',
+  shortDescription:
+    'A quiet daily cleanse powered by Amla, Reetha, and Shikakai. Formulated without harsh sulfates to nourish your scalp and solve 7 everyday hair concerns gently.',
+  fullDescription: [
+    'Femten Extra Gentle Daily Shampoo blends centuries-old botanical wisdom with a lightweight, everyday-safe cleanse. Infused with pure Amla, Reetha, and Shikakai extracts, it removes dirt and buildup without stripping your hair’s natural moisture barrier.',
+    'Designed to target 7 common hair problems — Frizziness, Dullness, Dryness, Rough Hair Texture, Slow Hair Growth, Hair Breakage, and Split Ends — each wash leaves your hair softer, stronger, and naturally luminous from root to tip.',
+  ],
+  highlights: [
+    'Free from harsh Sulfates & Parabens',
+    'Enriched with Amla, Reetha & Shikakai',
+    'Targets 7 Hair Problems in 1 bottle',
+    'Safe for daily use & all hair types',
+  ],
+  howToUse: [
+    'Wet your hair thoroughly with warm water to open the cuticle.',
+    'Massage a small amount of Femten shampoo gently into your scalp for 1–2 minutes.',
+    'Rinse well and enjoy soft, light, naturally radiant hair.',
+  ],
+  category: 'Daily Hair Care',
+  sku: 'FEM10-SHAMPOO-01',
+  size: '200 ml Bottle',
   price: 450,
   priceLabel: 'Rs. 450',
   image: '/images/product/our-best-seller.jpg',
+  gallery: [
+    '/images/product/our-best-seller.jpg',
+    '/images/lifestyle/ritual-wet.jpg',
+    '/images/product/product-waterfall-bottle.png',
+    '/images/product/product-sunset-1.jpg',
+  ],
 }
 
 export const BUNDLE_PRODUCT = {
   id: 'fem10-bundle-of-three',
   title: 'Bundle of Three (Pack of 3)',
   description: 'Special Savings Offer — 3x Extra Gentle Daily Shampoo bottles',
+  shortDescription:
+    'Stock up on your daily hair care ritual and save Rs. 351. Includes three full-size bottles of Femten Extra Gentle Daily Shampoo infused with Amla, Reetha & Shikakai.',
+  fullDescription: [
+    'The Femten Bundle of Three is ideal for families or anyone committed to consistent, natural hair transformation. You get 3 full-size bottles of our Extra Gentle Daily Shampoo for just Rs. 999 instead of Rs. 1,350.',
+    'With regular daily washes powered by Amla, Reetha, and Shikakai, you experience visible improvement across frizz control, moisture balance, texture smoothness, breakage defense, split-end care, natural shine, and healthier hair growth.',
+  ],
+  highlights: [
+    'Includes 3 Full-Size Shampoo Bottles',
+    'Instant Savings of Rs. 351 (Only Rs. 333/bottle)',
+    'Enriched with Amla, Reetha & Shikakai',
+    'Sulfate-Free & Gentle for Daily Family Use',
+  ],
+  howToUse: [
+    'Wet your hair thoroughly with warm water to open the cuticle.',
+    'Massage a small amount of Femten shampoo gently into your scalp for 1–2 minutes.',
+    'Rinse well and enjoy soft, light, naturally radiant hair every day.',
+  ],
+  category: 'Value Bundles',
+  sku: 'FEM10-BUNDLE-03',
+  size: '3 × 200 ml Bottles',
   price: 999,
   priceLabel: 'Rs. 999',
   originalPrice: 1350,
   originalPriceLabel: 'Rs. 1,350',
   badge: 'Save Rs. 351',
   image: '/images/product/product-group(3).jpg',
+  gallery: [
+    '/images/product/product-group(3).jpg',
+    '/images/product/our-best-seller.jpg',
+    '/images/product/product-sunset-2.jpg',
+    '/images/lifestyle/ritual-wet.jpg',
+  ],
 }
 
 export const PRODUCTS = [MAIN_PRODUCT, BUNDLE_PRODUCT]
+
+export function getProductById(id) {
+  return PRODUCTS.find((item) => item.id === id) || null
+}
 
 export function buildWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`

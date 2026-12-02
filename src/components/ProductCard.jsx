@@ -1,8 +1,20 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Star } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 
-function ProductCard({ id, image, title, description, price, priceLabel, priceValue, originalPriceLabel, badge }) {
+function ProductCard({
+  id,
+  image,
+  title,
+  description,
+  price,
+  priceLabel,
+  priceValue,
+  originalPriceLabel,
+  badge,
+  reviewCount = 128,
+}) {
   const { addToCart, buyNow } = useCart()
   const [added, setAdded] = useState(false)
 
@@ -18,6 +30,8 @@ function ProductCard({ id, image, title, description, price, priceLabel, priceVa
     image,
   }
 
+  const productUrl = `/product/${encodeURIComponent(product.id)}`
+
   const handleAdd = () => {
     addToCart(product)
     setAdded(true)
@@ -31,16 +45,18 @@ function ProductCard({ id, image, title, description, price, priceLabel, priceVa
           {badge}
         </span>
       )}
-      <div className="aspect-square overflow-hidden rounded-t-2xl">
+      <Link to={productUrl} className="block aspect-square overflow-hidden rounded-t-2xl">
         <img
           src={image}
           alt={title}
           className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
         />
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="text-lg font-bold text-[#2C1810] sm:text-xl">{title}</h3>
+        <Link to={productUrl} className="hover:text-gold transition-colors">
+          <h3 className="text-lg font-bold text-[#2C1810] sm:text-xl">{title}</h3>
+        </Link>
         <p className="mt-1 text-sm text-stone-500">{description}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -49,7 +65,12 @@ function ProductCard({ id, image, title, description, price, priceLabel, priceVa
               <Star key={i} className="h-4 w-4 fill-gold text-gold" aria-hidden="true" />
             ))}
           </div>
-          <span className="text-xs text-stone-500">(128 reviews)</span>
+          <Link
+            to={`${productUrl}#reviews`}
+            className="text-xs font-medium text-blue-600 underline decoration-blue-600 underline-offset-2 hover:text-blue-800"
+          >
+            ({reviewCount} reviews)
+          </Link>
         </div>
 
         <div className="mt-4 flex items-baseline gap-2">

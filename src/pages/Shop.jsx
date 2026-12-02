@@ -1,8 +1,8 @@
+import { useEffect, useState } from 'react'
 import { Ban, Heart, Leaf } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
 import { PRODUCTS } from '../data/product'
-
-const products = PRODUCTS
+import { getReviewCounts } from '../services/reviewService'
 
 const whyChoose = [
   { label: 'Free from Sulfates', Icon: Ban },
@@ -11,6 +11,23 @@ const whyChoose = [
 ]
 
 function Shop() {
+  const [reviewCounts, setReviewCounts] = useState({})
+
+  useEffect(() => {
+    let active = true
+    const loadCounts = async () => {
+      const counts = await getReviewCounts()
+      if (active) setReviewCounts(counts)
+    }
+
+    loadCounts()
+    window.addEventListener('fem10_reviews_updated', loadCounts)
+    return () => {
+      active = false
+      window.removeEventListener('fem10_reviews_updated', loadCounts)
+    }
+  }, [])
+
   return (
     <div className="bg-cream">
       {/* Page header */}
@@ -30,8 +47,12 @@ function Shop() {
       {/* Product grid */}
       <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-14 lg:px-8">
         <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
-          {products.map((product) => (
-            <ProductCard key={product.id} {...product} />
+          {PRODUCTS.map((product) => (
+            <ProductCard
+              key={product.id}
+              {...product}
+              reviewCount={128 + (reviewCounts[product.id] || 0)}
+            />
           ))}
         </div>
       </section>
