@@ -7,7 +7,7 @@ function Hero() {
       <div
         className="absolute inset-0 hidden bg-cover bg-no-repeat md:block md:bg-[82%_12%]"
         style={{
-          backgroundImage: "url('/images/hero/hero-model-landscape.jpg')",
+          backgroundImage: "url('/images/hero/hero-model-landscape.jpeg')",
         }}
         aria-hidden="true"
       />
