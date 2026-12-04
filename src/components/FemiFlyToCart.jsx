@@ -10,42 +10,42 @@ function FlyingFemiItem({ job }) {
 
     const { fromX, fromY, toX, toY } = job
     const midX = (fromX + toX) / 2
-    const midY = Math.min(fromY, toY) - 65
+    const midY = Math.min(fromY, toY) - 70
 
     const anim = el.animate(
       [
         {
           left: `${fromX}px`,
           top: `${fromY}px`,
-          transform: 'translate(-50%, -50%) scale(0.5)',
-          opacity: 0.9,
+          transform: 'translate(-50%, -50%) scale(0.55)',
+          opacity: 0.85,
           offset: 0,
         },
         {
           left: `${fromX}px`,
-          top: `${fromY - 26}px`,
-          transform: 'translate(-50%, -50%) scale(1.05)',
+          top: `${fromY - 42}px`,
+          transform: 'translate(-50%, -50%) scale(1.15)',
           opacity: 1,
-          offset: 0.18,
+          offset: 0.22,
         },
         {
           left: `${midX}px`,
           top: `${midY}px`,
-          transform: 'translate(-50%, -50%) scale(0.95)',
+          transform: 'translate(-50%, -50%) scale(1.05)',
           opacity: 1,
-          offset: 0.62,
+          offset: 0.65,
         },
         {
           left: `${toX}px`,
           top: `${toY}px`,
-          transform: 'translate(-50%, -50%) scale(0.24)',
-          opacity: 0.2,
+          transform: 'translate(-50%, -50%) scale(0.3)',
+          opacity: 0.25,
           offset: 1,
         },
       ],
       {
-        duration: 950,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        duration: 1850,
+        easing: 'ease-in-out',
         fill: 'forwards',
       }
     )
@@ -66,7 +66,7 @@ function FlyingFemiItem({ job }) {
         src="/images/femi-fly.webp"
         alt=""
         aria-hidden="true"
-        className="h-auto w-32 select-none bg-transparent object-contain drop-shadow-[0_4px_10px_rgba(44,24,16,0.3)] sm:w-40"
+        className="h-auto w-40 select-none bg-transparent object-contain drop-shadow-[0_4px_12px_rgba(44,24,16,0.32)] sm:w-48"
         style={{ transform: faceRight ? 'scaleX(-1)' : 'scaleX(1)' }}
       />
     </div>

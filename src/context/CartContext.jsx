@@ -119,7 +119,7 @@ export function CartProvider({ children }) {
       commitAddToCart(product, quantity)
       window.dispatchEvent(new Event('fem10_cart_landed'))
       setFlyingJobs((prev) => prev.filter((j) => j.id !== job.id))
-    }, 950)
+    }, 1850)
     timersRef.current.push(timerId)
   }
 
