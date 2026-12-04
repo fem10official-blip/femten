@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Ban, Heart, Leaf } from 'lucide-react'
+import { Heart, Leaf, Sparkles } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
 import { PRODUCTS } from '../data/product'
 import { getReviewCounts } from '../services/reviewService'
 
 const whyChoose = [
-  { label: 'Free from Sulfates', Icon: Ban },
+  { label: 'Gentle Daily Care', Icon: Sparkles },
   { label: 'Cruelty-Free', Icon: Heart },
   { label: 'Made with Natural Extracts', Icon: Leaf },
 ]

@@ -12,7 +12,7 @@ const botanicals = [
 ]
 
 const features = [
-  { label: 'Sulfate-Free', detail: 'No harsh foam' },
+  { label: 'Gentle Formula', detail: 'Everyday mild' },
   { label: 'All Hair Types', detail: 'Daily gentle' },
   { label: 'Pure Botanical Care', detail: 'Scalp friendly' },
   { label: 'Natural Extracts', detail: 'Herbal care' },
@@ -44,7 +44,7 @@ const ritualSteps = [
 
 const highlights = [
   { value: '3', label: 'Ancient Botanicals' },
-  { value: '0', label: 'Harsh Sulfates' },
+  { value: '7', label: 'Hair Solutions' },
   { value: '100%', label: 'Everyday Safe' },
 ]
 
@@ -153,7 +153,7 @@ function ProductShowcase() {
                   }`}
                 >
                   <span className="text-xs font-bold text-[#2C1810]">Single Bottle</span>
-                  <span className="mt-0.5 text-sm font-semibold text-gold">Rs. 450</span>
+                  <span className="mt-0.5 text-sm font-semibold text-gold">Rs. 525</span>
                 </button>
                 <button
                   type="button"
@@ -165,12 +165,12 @@ function ProductShowcase() {
                   }`}
                 >
                   <span className="absolute -top-2.5 right-2 rounded-full bg-gold px-2 py-0.5 text-[9px] font-bold text-white shadow-sm">
-                    Save Rs. 351
+                    Save Rs. 476
                   </span>
                   <span className="text-xs font-bold text-[#2C1810]">Bundle of 3</span>
                   <div className="mt-0.5 flex items-baseline gap-1">
-                    <span className="text-sm font-semibold text-gold">Rs. 999</span>
-                    <span className="text-[10px] text-stone-400 line-through">Rs. 1,350</span>
+                    <span className="text-sm font-semibold text-gold">Rs. 1,099</span>
+                    <span className="text-[10px] text-stone-400 line-through">Rs. 1,575</span>
                   </div>
                 </button>
               </div>

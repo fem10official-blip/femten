@@ -134,13 +134,13 @@ function Admin() {
           {
             id: 'fem10-bundle-of-three',
             title: 'Bundle of Three (Pack of 3)',
-            price: 999,
-            priceLabel: 'Rs. 999',
+            price: 1099,
+            priceLabel: 'Rs. 1,099',
             image: '/images/product/product-group(3).jpg',
             quantity: 1,
           },
         ],
-        totalPrice: 999,
+        totalPrice: 1099,
         paymentMethod: 'Cash on Delivery (COD)',
         status: 'Pending',
       })
@@ -158,13 +158,13 @@ function Admin() {
           {
             id: 'fem10-shampoo',
             title: 'Extra Gentle Daily Shampoo',
-            price: 450,
-            priceLabel: 'Rs. 450',
+            price: 525,
+            priceLabel: 'Rs. 525',
             image: '/images/product/our-best-seller.jpg',
             quantity: 2,
           },
         ],
-        totalPrice: 900,
+        totalPrice: 1050,
         paymentMethod: 'Cash on Delivery (COD)',
         status: 'Pending',
       })
@@ -371,7 +371,7 @@ function Admin() {
               className="inline-flex items-center gap-1 rounded-lg bg-gold px-2.5 py-1 text-xs font-semibold text-white hover:bg-gold/90 shadow-sm"
             >
               <PlusCircle className="h-3.5 w-3.5" />
-              + Bundle of 3 Order (Rs. 999)
+              + Bundle of 3 Order (Rs. 1,099)
             </button>
             {orders.length > 0 && (
               <button
