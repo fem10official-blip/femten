@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { getProductById } from '../data/product'
 import { saveOrder } from '../services/orderService'
 import { sendOrderConfirmationEmail } from '../services/emailService'
 import { trackPixelEvent } from '../services/metaPixel'
@@ -203,9 +204,9 @@ function CartDrawer() {
                       className="flex gap-3 rounded-xl bg-white p-3 shadow-sm ring-1 ring-stone-200/60"
                     >
                       <img
-                        src={item.image}
+                        src={getProductById(item.id)?.image || item.image}
                         alt={item.title}
-                        className="h-20 w-20 rounded-lg object-cover"
+                        className="h-20 w-20 shrink-0 rounded-lg object-cover"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-[#2C1810]">{item.title}</p>

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { getProductById } from '../data/product'
 import { trackPixelEvent } from '../services/metaPixel'
 
 const CartContext = createContext(null)
@@ -7,7 +8,21 @@ const STORAGE_KEY = 'fem10-cart'
 function loadCart() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? JSON.parse(raw) : []
+    const parsed = raw ? JSON.parse(raw) : []
+    if (!Array.isArray(parsed)) return []
+
+    // Sync cached cart items with the latest product catalog (image, price, title)
+    return parsed.map((item) => {
+      const latest = getProductById(item.id)
+      if (!latest) return item
+      return {
+        ...item,
+        title: latest.title,
+        price: latest.price,
+        priceLabel: latest.priceLabel,
+        image: latest.image,
+      }
+    })
   } catch {
     return []
   }
@@ -29,7 +44,14 @@ export function CartProvider({ children }) {
       if (existing) {
         return prev.map((item) =>
           item.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
+            ? {
+                ...item,
+                title: product.title,
+                price: product.price,
+                priceLabel: product.priceLabel,
+                image: product.image,
+                quantity: item.quantity + quantity,
+              }
             : item
         )
       }
