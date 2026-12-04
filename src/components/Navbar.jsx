@@ -61,7 +61,7 @@ function Navbar() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 safe-pt px-5 pt-2.5 sm:px-10 sm:pt-3 lg:px-16">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 safe-pt px-5 pt-4 sm:px-10 sm:pt-5 lg:px-16">
         <nav
           className={[
             'pointer-events-auto mx-auto flex w-full max-w-7xl items-center justify-between gap-3 rounded-full px-5 py-3 backdrop-blur-md transition-all duration-300 sm:gap-4 sm:px-8 sm:py-3.5 lg:px-10',

@@ -4,8 +4,10 @@ import { X } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 
 const PEEK_SPOTS = [
+  // Top 30% of screen (low probability so upside-down/top peeks are rare)
   {
     id: 'top-left',
+    weight: 1,
     positionClass: '-top-4 left-3 sm:left-8',
     hiddenTransform: 'translate3d(0, -120%, 0)',
     visibleTransform: 'translate3d(0, 0, 0)',
@@ -13,6 +15,7 @@ const PEEK_SPOTS = [
   },
   {
     id: 'top-right',
+    weight: 1,
     positionClass: '-top-4 right-3 sm:right-8',
     hiddenTransform: 'translate3d(0, -120%, 0)',
     visibleTransform: 'translate3d(0, 0, 0)',
@@ -20,27 +23,48 @@ const PEEK_SPOTS = [
   },
   {
     id: 'left-upper',
+    weight: 1,
     positionClass: 'top-[18%] -left-5 sm:-left-6',
     hiddenTransform: 'translate3d(-120%, 0, 0)',
     visibleTransform: 'translate3d(0, 0, 0)',
     charTransform: 'rotate(76deg)',
   },
   {
+    id: 'right-upper',
+    weight: 1,
+    positionClass: 'top-[18%] -right-5 sm:-right-6',
+    hiddenTransform: 'translate3d(120%, 0, 0)',
+    visibleTransform: 'translate3d(0, 0, 0)',
+    charTransform: 'rotate(-76deg) scaleX(-1)',
+  },
+  // Lower 70% of screen (high probability so Femi appears mostly upright/lower)
+  {
+    id: 'left-mid',
+    weight: 4,
+    positionClass: 'top-[46%] -left-5 sm:-left-6',
+    hiddenTransform: 'translate3d(-120%, 0, 0)',
+    visibleTransform: 'translate3d(0, 0, 0)',
+    charTransform: 'rotate(72deg)',
+  },
+  {
+    id: 'right-mid',
+    weight: 4,
+    positionClass: 'top-[46%] -right-5 sm:-right-6',
+    hiddenTransform: 'translate3d(120%, 0, 0)',
+    visibleTransform: 'translate3d(0, 0, 0)',
+    charTransform: 'rotate(-72deg) scaleX(-1)',
+  },
+  {
     id: 'left-lower',
+    weight: 5,
     positionClass: 'bottom-[18%] -left-5 sm:-left-6',
     hiddenTransform: 'translate3d(-120%, 0, 0)',
     visibleTransform: 'translate3d(0, 0, 0)',
     charTransform: 'rotate(70deg)',
   },
   {
-    id: 'right-upper',
-    positionClass: 'top-[18%] -right-5 sm:-right-6',
-    hiddenTransform: 'translate3d(120%, 0, 0)',
-    visibleTransform: 'translate3d(0, 0, 0)',
-    charTransform: 'rotate(-76deg) scaleX(-1)',
-  },
-  {
     id: 'right-lower',
+    weight: 5,
     positionClass: 'bottom-[18%] -right-5 sm:-right-6',
     hiddenTransform: 'translate3d(120%, 0, 0)',
     visibleTransform: 'translate3d(0, 0, 0)',
@@ -48,6 +72,7 @@ const PEEK_SPOTS = [
   },
   {
     id: 'bottom-left',
+    weight: 6,
     positionClass: '-bottom-3 left-3 sm:left-6',
     hiddenTransform: 'translate3d(0, 120%, 0)',
     visibleTransform: 'translate3d(0, 0, 0)',
@@ -55,6 +80,7 @@ const PEEK_SPOTS = [
   },
   {
     id: 'bottom-right',
+    weight: 6,
     positionClass: '-bottom-3 right-3 sm:right-6',
     hiddenTransform: 'translate3d(0, 120%, 0)',
     visibleTransform: 'translate3d(0, 0, 0)',
@@ -63,18 +89,23 @@ const PEEK_SPOTS = [
 ]
 
 function pickNextSpot(prevIndex) {
-  let next = Math.floor(Math.random() * PEEK_SPOTS.length)
-  if (PEEK_SPOTS.length > 1 && next === prevIndex) {
-    next = (next + 1 + Math.floor(Math.random() * (PEEK_SPOTS.length - 1))) % PEEK_SPOTS.length
+  const candidates = PEEK_SPOTS.map((spot, idx) => ({ spot, idx })).filter(
+    ({ idx }) => idx !== prevIndex
+  )
+  const totalWeight = candidates.reduce((sum, item) => sum + item.spot.weight, 0)
+  let roll = Math.random() * totalWeight
+  for (const { spot, idx } of candidates) {
+    roll -= spot.weight
+    if (roll <= 0) return idx
   }
-  return next
+  return candidates[candidates.length - 1]?.idx ?? 0
 }
 
 function FemiMascot() {
   const { pathname } = useLocation()
   const { flyingJobs } = useCart()
   const isFlying = flyingJobs.length > 0
-  const [spotIndex, setSpotIndex] = useState(() => Math.floor(Math.random() * PEEK_SPOTS.length))
+  const [spotIndex, setSpotIndex] = useState(() => pickNextSpot(-1))
   const [isPeeking, setIsPeeking] = useState(false)
   const [dismissed, setDismissed] = useState(false)
   const spotRef = useRef(spotIndex)
