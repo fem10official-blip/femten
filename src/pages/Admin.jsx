@@ -21,6 +21,7 @@ import {
   clearAllOrders,
   deleteOrder,
   getEmailLogs,
+  getLastOrdersError,
   getOrders,
   saveOrder,
   updateOrderStatus,
@@ -40,6 +41,7 @@ function Admin() {
   const [orders, setOrders] = useState([])
   const [emailLogs, setEmailLogs] = useState([])
   const [loadingOrders, setLoadingOrders] = useState(false)
+  const [dbError, setDbError] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
   const [activeTab, setActiveTab] = useState('orders')
@@ -50,6 +52,7 @@ function Admin() {
     try {
       const fetched = await getOrders()
       setOrders(fetched)
+      setDbError(getLastOrdersError())
     } finally {
       setLoadingOrders(false)
     }
@@ -61,6 +64,8 @@ function Admin() {
       refreshData()
       window.addEventListener('fem10_orders_updated', refreshData)
 
+      const pollTimer = window.setInterval(refreshData, 30000)
+
       // Supabase Realtime Subscription for instant order updates!
       const channel = supabase
         .channel('admin-live-orders')
@@ -71,6 +76,7 @@ function Admin() {
 
       return () => {
         window.removeEventListener('fem10_orders_updated', refreshData)
+        window.clearInterval(pollTimer)
         supabase.removeChannel(channel)
       }
     }
@@ -253,8 +259,15 @@ function Admin() {
               <h1 className="font-serif text-xl font-bold text-[#2C1810] sm:text-2xl">
                 Femten Admin Portal
               </h1>
-              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200">
-                Cloud Connected ⚡
+              <span
+                className={[
+                  'rounded-full border px-2.5 py-0.5 text-[10px] font-semibold',
+                  dbError
+                    ? 'border-amber-200 bg-amber-50 text-amber-800'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-700',
+                ].join(' ')}
+              >
+                {dbError ? 'Sync Issue ⚠️' : 'Cloud Connected ⚡'}
               </span>
             </div>
             <p className="text-xs text-stone-500">
@@ -285,6 +298,15 @@ function Admin() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        {dbError && (
+          <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <div>
+              <p className="font-semibold">Cloud database sync error</p>
+              <p className="mt-0.5 text-amber-800">{dbError}</p>
+            </div>
+          </div>
+        )}
         {/* Metric Cards */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 mb-6">
           <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">

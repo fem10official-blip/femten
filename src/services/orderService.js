@@ -2,6 +2,11 @@ import { supabase } from './supabaseClient'
 
 const ORDERS_STORAGE_KEY = 'fem10_orders'
 const EMAIL_LOGS_STORAGE_KEY = 'fem10_email_logs'
+let lastOrdersError = ''
+
+export function getLastOrdersError() {
+  return lastOrdersError
+}
 
 function formatDbOrder(row) {
   const items = row.items || []
@@ -28,13 +33,19 @@ export async function getOrders() {
       .order('created_at', { ascending: false })
 
     if (!error && Array.isArray(data)) {
+      lastOrdersError = ''
       const formatted = data.map(formatDbOrder)
       try {
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(formatted))
       } catch {}
       return formatted
     }
+
+    if (error) {
+      lastOrdersError = error.message || 'Database query returned an error'
+    }
   } catch (err) {
+    lastOrdersError = err?.message || 'Unable to connect to cloud database'
     console.warn('Supabase fetch failed, falling back to local storage:', err)
   }
 
