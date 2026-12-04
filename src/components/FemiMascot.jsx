@@ -32,9 +32,9 @@ function FemiMascot() {
         </button>
 
         <img
-          src="/images/femi-anim.webp"
+          src="/images/femi-anim.webp?v=2"
           alt="Femi mascot"
-          className="pointer-events-none h-36 w-auto select-none object-contain drop-shadow-[0_12px_18px_rgba(44,24,16,0.28)] sm:h-48"
+          className="pointer-events-none h-36 w-auto select-none bg-transparent object-contain sm:h-48"
         />
       </div>
     </div>
