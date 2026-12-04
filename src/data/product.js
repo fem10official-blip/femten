@@ -26,12 +26,12 @@ export const MAIN_PRODUCT = {
   size: '200 ml Bottle',
   price: 525,
   priceLabel: 'Rs. 525',
-  image: '/images/product/our-best-seller.jpg',
+  image: '/images/product/our-best-seller.jpeg',
   gallery: [
-    '/images/product/our-best-seller.jpg',
+    '/images/product/our-best-seller.jpeg',
     '/images/lifestyle/ritual-wet.jpg',
-    '/images/product/product-waterfall-bottle.png',
-    '/images/product/product-sunset-1.jpg',
+    '/images/product/product-model-giant-bottle.jpg',
+    '/images/lifestyle/ritual-rinse.png',
   ],
 }
 
@@ -67,9 +67,9 @@ export const BUNDLE_PRODUCT = {
   image: '/images/product/product-group(3).jpg',
   gallery: [
     '/images/product/product-group(3).jpg',
-    '/images/product/our-best-seller.jpg',
-    '/images/product/product-sunset-2.jpg',
+    '/images/product/our-best-seller.jpeg',
     '/images/lifestyle/ritual-wet.jpg',
+    '/images/product/product-model-giant-bottle.jpg',
   ],
 }
 
