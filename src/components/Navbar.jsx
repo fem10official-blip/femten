@@ -52,37 +52,41 @@ function Navbar() {
     [
       'rounded-full px-4 py-1.5 text-sm font-medium tracking-wide transition-all duration-200 lg:px-5',
       isActive
-        ? 'bg-white text-[#141414] font-semibold shadow-sm'
-        : 'text-[#1C1A17]/85 hover:bg-white/45 hover:text-[#141414]',
+        ? 'bg-white text-gold font-semibold shadow-sm'
+        : 'text-stone-800 hover:bg-white/60 hover:text-gold',
     ].join(' ')
 
-  const iconBtnClass =
-    'relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1B1A18]/95 text-cream shadow-[0_10px_25px_-8px_rgba(20,20,20,0.45)] ring-1 ring-white/10 backdrop-blur-md transition-all duration-300 hover:bg-[#2A2824] hover:text-gold'
+  const iconBtnClass = [
+    'relative inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-200 hover:text-gold',
+    solidNav ? 'text-stone-900' : 'text-cream',
+  ].join(' ')
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 safe-pt">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 pt-2.5 sm:px-6 sm:pt-3.5 lg:px-8">
+      <header
+        className={[
+          'fixed top-0 inset-x-0 z-50 transition-all duration-300',
+          solidNav
+            ? 'bg-cream/95 shadow-md backdrop-blur-sm'
+            : 'bg-transparent',
+        ].join(' ')}
+      >
+        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-2 safe-pt sm:gap-4 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className={[
-              'pointer-events-auto group flex shrink-0 items-center rounded-full px-3 py-1 backdrop-blur-md transition-all duration-300',
-              solidNav
-                ? 'bg-cream/90 shadow-md ring-1 ring-stone-900/10'
-                : 'bg-[#1B1A18]/75 shadow-md ring-1 ring-white/10',
-            ].join(' ')}
+            className="group flex shrink-0 items-center"
             onClick={() => setMenuOpen(false)}
           >
             <img
               src="/logo/fem10logo.png"
               alt="Femten"
-              className="h-9 max-h-11 w-auto max-w-[8.5rem] object-contain sm:h-10 md:h-10 md:max-w-[10rem]"
+              className="h-10 max-h-12 w-auto max-w-[9rem] object-contain sm:h-11 md:h-12 md:max-w-[11rem]"
             />
           </Link>
 
-          {/* Floating Figma-style nested pill navbar */}
-          <div className="pointer-events-auto hidden items-center rounded-full bg-[#1B1A18]/95 p-1.5 shadow-[0_14px_35px_-10px_rgba(20,20,20,0.5)] ring-1 ring-white/10 backdrop-blur-md md:flex">
-            <div className="flex items-center gap-0.5 rounded-full bg-[#BDBAB4] p-1">
+          {/* Nested pill navbar in Femten cream & gold palette */}
+          <div className="hidden items-center rounded-full bg-cream/90 p-1.5 shadow-[0_8px_24px_-6px_rgba(44,24,16,0.14)] ring-1 ring-[#2C1810]/10 backdrop-blur-md md:flex">
+            <div className="flex items-center gap-0.5 rounded-full bg-[#E8E0D4]/90 p-1">
               {navLinks.map((link) => (
                 <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
                   {link.label}
@@ -90,19 +94,19 @@ function Navbar() {
               ))}
               <Link
                 to="/shop"
-                className="ml-0.5 inline-flex items-center rounded-full bg-[#141414] px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-gold lg:px-5"
+                className="ml-0.5 inline-flex items-center rounded-full bg-gold px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105 lg:px-5"
               >
                 Shop Now
               </Link>
             </div>
           </div>
 
-          <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               id="navbar-cart-button"
               type="button"
               onClick={openCart}
-              className={`${iconBtnClass} ${cartBounce ? 'scale-125 text-gold ring-gold/60' : 'scale-100'}`}
+              className={`${iconBtnClass} transition-transform duration-300 ${cartBounce ? 'scale-125 text-gold' : 'scale-100'}`}
               aria-label={`Open cart${totalItems ? `, ${totalItems} items` : ''}`}
             >
               <ShoppingBag className="h-5 w-5" />
@@ -119,17 +123,20 @@ function Navbar() {
 
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1B1A18]/95 text-cream shadow-[0_10px_25px_-8px_rgba(20,20,20,0.45)] ring-1 ring-white/10 backdrop-blur-md transition-colors hover:text-gold md:hidden"
+              className={[
+                'inline-flex h-10 w-10 items-center justify-center rounded-md md:hidden',
+                solidNav ? 'text-stone-900' : 'text-cream',
+              ].join(' ')}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
             >
               {menuOpen ? (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               ) : (
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               )}
