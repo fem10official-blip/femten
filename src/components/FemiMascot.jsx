@@ -7,7 +7,7 @@ function FemiMascot() {
   const [visible, setVisible] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
-  // Appear smoothly from the bottom-right corner shortly after page loads
+  // Appear smoothly from the bottom-left corner shortly after page loads
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setVisible(true)
@@ -32,9 +32,9 @@ function FemiMascot() {
         </button>
 
         <img
-          src="/images/femi-anim.webp?v=3"
+          src="/images/femi-anim.webp?v=4"
           alt="Femi mascot"
-          className="pointer-events-none h-36 w-auto select-none bg-transparent object-contain sm:h-48"
+          className="pointer-events-none h-36 w-auto select-none bg-transparent object-contain drop-shadow-[0_2px_6px_rgba(44,24,16,0.32)] sm:h-48"
         />
       </div>
     </div>
