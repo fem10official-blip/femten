@@ -50,32 +50,26 @@ function Navbar() {
 
   const linkClass = ({ isActive }) =>
     [
-      'text-base tracking-wide transition-colors duration-200 sm:text-lg',
-      solidNav
-        ? isActive
-          ? 'text-gold'
-          : 'text-stone-800 hover:text-gold'
-        : isActive
-          ? 'text-gold'
-          : 'text-cream/90 hover:text-gold',
+      'rounded-full px-4 py-1.5 text-sm font-medium tracking-wide transition-all duration-200 lg:px-5',
+      isActive
+        ? 'bg-white text-gold font-semibold shadow-sm'
+        : 'text-stone-800 hover:bg-white/60 hover:text-gold',
     ].join(' ')
 
-  const iconBtnClass = [
-    'relative inline-flex h-10 w-10 items-center justify-center rounded-md transition-colors',
-    solidNav ? 'text-stone-900' : 'text-cream',
-  ].join(' ')
+  const iconBtnClass =
+    'relative inline-flex h-10 w-10 items-center justify-center rounded-full text-stone-900 transition-colors duration-200 hover:text-gold'
 
   return (
     <>
-      <header
-        className={[
-          'fixed top-0 inset-x-0 z-50 transition-all duration-300',
-          solidNav
-            ? 'bg-cream/95 shadow-md backdrop-blur-sm'
-            : 'bg-transparent',
-        ].join(' ')}
-      >
-        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-2 safe-pt sm:gap-4 sm:px-6 lg:px-8">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 safe-pt px-5 pt-2.5 sm:px-10 sm:pt-3 lg:px-16">
+        <nav
+          className={[
+            'pointer-events-auto mx-auto flex w-full max-w-7xl items-center justify-between gap-3 rounded-full px-5 py-3 backdrop-blur-md transition-all duration-300 sm:gap-4 sm:px-8 sm:py-3.5 lg:px-10',
+            solidNav
+              ? 'bg-cream/95 shadow-[0_12px_32px_-8px_rgba(44,24,16,0.2)] ring-1 ring-[#2C1810]/12'
+              : 'bg-cream/90 shadow-[0_10px_28px_-8px_rgba(44,24,16,0.16)] ring-1 ring-[#2C1810]/10',
+          ].join(' ')}
+        >
           <Link
             to="/"
             className="group flex shrink-0 items-center"
@@ -84,11 +78,11 @@ function Navbar() {
             <img
               src="/logo/fem10logo.png"
               alt="Femten"
-              className="h-10 max-h-12 w-auto max-w-[9rem] object-contain sm:h-11 md:h-12 md:max-w-[11rem]"
+              className="h-9 max-h-11 w-auto max-w-[8.5rem] object-contain sm:h-10 md:h-11 md:max-w-[10.5rem]"
             />
           </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-1 rounded-full bg-[#E8E0D4]/75 p-1 md:flex">
             {navLinks.map((link) => (
               <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
                 {link.label}
@@ -125,10 +119,7 @@ function Navbar() {
 
             <button
               type="button"
-              className={[
-                'inline-flex h-10 w-10 items-center justify-center rounded-md md:hidden',
-                solidNav ? 'text-stone-900' : 'text-cream',
-              ].join(' ')}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-stone-900 transition-colors hover:text-gold md:hidden"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
