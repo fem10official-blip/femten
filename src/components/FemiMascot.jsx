@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { X } from 'lucide-react'
+import { useCart } from '../context/CartContext'
 
 const PEEK_SPOTS = [
   {
@@ -71,17 +72,29 @@ function pickNextSpot(prevIndex) {
 
 function FemiMascot() {
   const { pathname } = useLocation()
+  const { flyingJobs } = useCart()
+  const isFlying = flyingJobs.length > 0
   const [spotIndex, setSpotIndex] = useState(() => Math.floor(Math.random() * PEEK_SPOTS.length))
   const [isPeeking, setIsPeeking] = useState(false)
   const [dismissed, setDismissed] = useState(false)
   const spotRef = useRef(spotIndex)
+  const justFlewRef = useRef(false)
 
   useEffect(() => {
     spotRef.current = spotIndex
   }, [spotIndex])
 
   useEffect(() => {
-    if (pathname.startsWith('/admin') || dismissed) return
+    const onFlightStarted = () => {
+      justFlewRef.current = true
+      setIsPeeking(false)
+    }
+    window.addEventListener('fem10_flight_started', onFlightStarted)
+    return () => window.removeEventListener('fem10_flight_started', onFlightStarted)
+  }, [])
+
+  useEffect(() => {
+    if (pathname.startsWith('/admin') || dismissed || isFlying) return
 
     let timeoutId
     let active = true
@@ -113,25 +126,28 @@ function FemiMascot() {
       }, initialDelay)
     }
 
-    showThenHide(700)
+    const startDelay = justFlewRef.current ? 3000 : 1000
+    justFlewRef.current = false
+    showThenHide(startDelay)
 
     return () => {
       active = false
       window.clearTimeout(timeoutId)
     }
-  }, [pathname, dismissed])
+  }, [pathname, dismissed, isFlying])
 
   if (pathname.startsWith('/admin') || dismissed) {
     return null
   }
 
   const spot = PEEK_SPOTS[spotIndex]
+  const visibleNow = isPeeking && !isFlying
 
   return (
     <div
       className={`pointer-events-none fixed z-[55] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${spot.positionClass}`}
       style={{
-        transform: isPeeking ? spot.visibleTransform : spot.hiddenTransform,
+        transform: visibleNow ? spot.visibleTransform : spot.hiddenTransform,
       }}
     >
       <div className="group relative">

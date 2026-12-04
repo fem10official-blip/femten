@@ -114,6 +114,7 @@ export function CartProvider({ children }) {
     }
 
     setFlyingJobs((prev) => [...prev, job])
+    window.dispatchEvent(new Event('fem10_flight_started'))
 
     const timerId = window.setTimeout(() => {
       commitAddToCart(product, quantity)
