@@ -32,10 +32,11 @@ function ProductCard({
 
   const productUrl = `/product/${encodeURIComponent(product.id)}`
 
-  const handleAdd = () => {
-    addToCart(product)
+  const handleAdd = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    addToCart(product, 1, rect)
     setAdded(true)
-    window.setTimeout(() => setAdded(false), 1500)
+    window.setTimeout(() => setAdded(false), 1800)
   }
 
   return (

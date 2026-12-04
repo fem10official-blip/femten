@@ -13,8 +13,23 @@ const navLinks = [
 function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [cartBounce, setCartBounce] = useState(false)
   const { totalItems, openCart } = useCart()
   const { pathname } = useLocation()
+
+  useEffect(() => {
+    let timer
+    const onCartLanded = () => {
+      setCartBounce(true)
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => setCartBounce(false), 380)
+    }
+    window.addEventListener('fem10_cart_landed', onCartLanded)
+    return () => {
+      window.removeEventListener('fem10_cart_landed', onCartLanded)
+      window.clearTimeout(timer)
+    }
+  }, [])
 
   // Cream pages need solid nav; only Home hero gets transparent cream-on-dark links
   const solidNav = scrolled || menuOpen || pathname !== '/'
@@ -83,14 +98,19 @@ function Navbar() {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <button
+              id="navbar-cart-button"
               type="button"
               onClick={openCart}
-              className={iconBtnClass}
+              className={`${iconBtnClass} transition-transform duration-300 ${cartBounce ? 'scale-125 text-gold' : 'scale-100'}`}
               aria-label={`Open cart${totalItems ? `, ${totalItems} items` : ''}`}
             >
               <ShoppingBag className="h-5 w-5" />
               {totalItems > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-white">
+                <span
+                  className={`absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-white transition-transform duration-300 ${
+                    cartBounce ? 'scale-125' : 'scale-100'
+                  }`}
+                >
                   {totalItems}
                 </span>
               )}

@@ -124,10 +124,11 @@ function ProductDetailContent({ product }) {
       ? (reviews.reduce((sum, r) => sum + r.rating, 0) / totalReviewCount).toFixed(1)
       : null
 
-  const handleAddToCart = () => {
-    addToCart(product, quantity)
+  const handleAddToCart = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    addToCart(product, quantity, rect)
     setAdded(true)
-    window.setTimeout(() => setAdded(false), 1500)
+    window.setTimeout(() => setAdded(false), 1800)
   }
 
   const handleSubmitReview = async (e) => {

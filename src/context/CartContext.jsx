@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { getProductById } from '../data/product'
 import { trackPixelEvent } from '../services/metaPixel'
 
@@ -33,12 +33,25 @@ export function CartProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false)
   const [drawerStep, setDrawerStep] = useState('cart') // 'cart' | 'checkout' | 'success'
   const [lastPlacedOrder, setLastPlacedOrder] = useState(null)
+  const [flyingJobs, setFlyingJobs] = useState([])
+  const timersRef = useRef([])
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
   }, [items])
 
-  const addToCart = (product, quantity = 1) => {
+  // Preload flying Femi animation so button click plays immediately
+  useEffect(() => {
+    const img = new window.Image()
+    img.src = '/images/femi-fly.webp'
+
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id))
+      timersRef.current = []
+    }
+  }, [])
+
+  const commitAddToCart = (product, quantity = 1) => {
     setItems((prev) => {
       const existing = prev.find((item) => item.id === product.id)
       if (existing) {
@@ -67,8 +80,6 @@ export function CartProvider({ children }) {
         },
       ]
     })
-    setDrawerStep('cart')
-    setIsOpen(true)
     trackPixelEvent('AddToCart', {
       content_ids: [product.id],
       content_name: product.title,
@@ -78,8 +89,42 @@ export function CartProvider({ children }) {
     })
   }
 
+  const addToCart = (product, quantity = 1, sourceRect = null) => {
+    if (!sourceRect) {
+      commitAddToCart(product, quantity)
+      setDrawerStep('cart')
+      setIsOpen(true)
+      return
+    }
+
+    const cartBtn = document.getElementById('navbar-cart-button')
+    const cartRect = cartBtn?.getBoundingClientRect()
+
+    const fromX = sourceRect.left + sourceRect.width / 2
+    const fromY = sourceRect.top + sourceRect.height / 2
+    const toX = cartRect ? cartRect.left + cartRect.width / 2 : window.innerWidth - 64
+    const toY = cartRect ? cartRect.top + cartRect.height / 2 : 24
+
+    const job = {
+      id: `fly-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      fromX,
+      fromY,
+      toX,
+      toY,
+    }
+
+    setFlyingJobs((prev) => [...prev, job])
+
+    const timerId = window.setTimeout(() => {
+      commitAddToCart(product, quantity)
+      window.dispatchEvent(new Event('fem10_cart_landed'))
+      setFlyingJobs((prev) => prev.filter((j) => j.id !== job.id))
+    }, 950)
+    timersRef.current.push(timerId)
+  }
+
   const buyNow = (product, quantity = 1) => {
-    addToCart(product, quantity)
+    commitAddToCart(product, quantity)
     setDrawerStep('checkout')
     setIsOpen(true)
     trackPixelEvent('InitiateCheckout', {
@@ -145,6 +190,7 @@ export function CartProvider({ children }) {
     clearCart,
     totalItems,
     totalPrice,
+    flyingJobs,
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

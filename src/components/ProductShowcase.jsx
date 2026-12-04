@@ -55,10 +55,11 @@ function ProductShowcase() {
   const product = useInView(0.15)
   const ritual = useInView(0.12)
 
-  const handleAdd = () => {
-    addToCart(selectedProduct)
+  const handleAdd = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    addToCart(selectedProduct, 1, rect)
     setAdded(true)
-    window.setTimeout(() => setAdded(false), 1500)
+    window.setTimeout(() => setAdded(false), 1800)
   }
 
   return (
