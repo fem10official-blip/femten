@@ -7,6 +7,8 @@
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
 
   --animate-fade-in-up: fade-in-up 0.8s ease-out both;
+  --animate-femi-pop: femi-pop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-femi-float: femi-float 3.2s ease-in-out infinite;
 
   @keyframes fade-in-up {
     from {
@@ -16,6 +18,26 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @keyframes femi-pop {
+    from {
+      opacity: 0;
+      transform: translate(2rem, 2.5rem) scale(0.75);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+  }
+
+  @keyframes femi-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
     }
   }
 }

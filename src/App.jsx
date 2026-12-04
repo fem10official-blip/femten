@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CartDrawer from './components/CartDrawer'
 import ScrollToTop from './components/ScrollToTop'
+import FemiMascot from './components/FemiMascot'
 import Home from './pages/Home'
 import About from './pages/About'
 import Contact from './pages/Contact'
@@ -30,6 +31,7 @@ function App() {
           </main>
           <Footer />
           <CartDrawer />
+          <FemiMascot />
         </div>
       </CartProvider>
     </BrowserRouter>
