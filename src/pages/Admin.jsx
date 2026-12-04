@@ -28,13 +28,7 @@ import {
 import { supabase } from '../services/supabaseClient'
 
 const ADMIN_STORAGE_KEY = 'fem10_admin_logged_in'
-// Allowed administrator passwords
-const ALLOWED_PASSWORDS = [
-  'Fem10#SecureAdmin!2026',
-  'Fem10',
-  'admin123',
-  import.meta.env.VITE_ADMIN_PASSWORD,
-].filter(Boolean)
+const ADMIN_PASSWORD = 'Fem10#SecureAdmin!2026'
 
 function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
@@ -85,7 +79,7 @@ function Admin() {
   const handleLogin = (e) => {
     e.preventDefault()
     const entered = passwordInput.trim()
-    if (ALLOWED_PASSWORDS.some((pass) => pass === entered)) {
+    if (entered === ADMIN_PASSWORD) {
       localStorage.setItem(ADMIN_STORAGE_KEY, 'true')
       setIsAuthenticated(true)
       setLoginError('')
