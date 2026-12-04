@@ -50,14 +50,18 @@ function Navbar() {
 
   const linkClass = ({ isActive }) =>
     [
-      'rounded-full px-4 py-1.5 text-sm font-medium tracking-wide transition-all duration-200 lg:px-5',
-      isActive
-        ? 'bg-white text-gold font-semibold shadow-sm'
-        : 'text-stone-800 hover:bg-white/60 hover:text-gold',
+      'text-base tracking-wide transition-colors duration-200 sm:text-lg',
+      solidNav
+        ? isActive
+          ? 'text-gold'
+          : 'text-stone-800 hover:text-gold'
+        : isActive
+          ? 'text-gold'
+          : 'text-cream/90 hover:text-gold',
     ].join(' ')
 
   const iconBtnClass = [
-    'relative inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-200 hover:text-gold',
+    'relative inline-flex h-10 w-10 items-center justify-center rounded-md transition-colors',
     solidNav ? 'text-stone-900' : 'text-cream',
   ].join(' ')
 
@@ -84,21 +88,12 @@ function Navbar() {
             />
           </Link>
 
-          {/* Nested pill navbar in Femten cream & gold palette */}
-          <div className="hidden items-center rounded-full bg-cream/90 p-1.5 shadow-[0_8px_24px_-6px_rgba(44,24,16,0.14)] ring-1 ring-[#2C1810]/10 backdrop-blur-md md:flex">
-            <div className="flex items-center gap-0.5 rounded-full bg-[#E8E0D4]/90 p-1">
-              {navLinks.map((link) => (
-                <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
-                  {link.label}
-                </NavLink>
-              ))}
-              <Link
-                to="/shop"
-                className="ml-0.5 inline-flex items-center rounded-full bg-gold px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105 lg:px-5"
-              >
-                Shop Now
-              </Link>
-            </div>
+          <div className="hidden items-center gap-8 md:flex">
+            {navLinks.map((link) => (
+              <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
+                {link.label}
+              </NavLink>
+            ))}
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -120,6 +115,13 @@ function Navbar() {
                 </span>
               )}
             </button>
+
+            <Link
+              to="/shop"
+              className="hidden rounded-full bg-gold px-5 py-2 text-sm font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105 md:inline-flex"
+            >
+              Shop Now
+            </Link>
 
             <button
               type="button"
