@@ -14,7 +14,7 @@ function FlyingFemiItem({ job }) {
     if (!el) return
 
     const { fromX, fromY, toX, toY } = job
-    const duration = 1450
+    const duration = 2200
     const start = performance.now()
 
     // Control point for a sweeping upward parabolic arc
