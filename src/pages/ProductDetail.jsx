@@ -209,7 +209,7 @@ function ProductDetailContent({ product }) {
             </div>
 
             {gallery.length > 1 && (
-              <div className="mt-3 grid grid-cols-4 gap-2.5 sm:gap-3">
+              <div className="mt-3 grid grid-cols-3 gap-2.5 sm:gap-3">
                 {gallery.map((imgUrl, idx) => (
                   <button
                     key={imgUrl}

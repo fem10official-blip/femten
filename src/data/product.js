@@ -31,7 +31,6 @@ export const MAIN_PRODUCT = {
     '/images/product/product.jpg',
     '/images/lifestyle/ritual-wet.jpg',
     '/images/product/product-model-giant-bottle.jpg',
-    '/images/lifestyle/ritual-rinse.png',
   ],
 }
 
@@ -68,7 +67,6 @@ export const BUNDLE_PRODUCT = {
   gallery: [
     '/images/product/product-group(3).jpg',
     '/images/product/product.jpg',
-    '/images/lifestyle/ritual-wet.jpg',
     '/images/product/product-model-giant-bottle.jpg',
   ],
 }
