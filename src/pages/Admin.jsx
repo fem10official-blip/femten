@@ -154,7 +154,7 @@ function Admin() {
             title: 'Extra Gentle Daily Shampoo',
             price: 525,
             priceLabel: 'Rs. 525',
-            image: '/images/product/our-best-seller.jpeg',
+            image: '/images/product/product.jpg',
             quantity: 2,
           },
         ],
