@@ -20,34 +20,23 @@ function FemiMascot() {
   }
 
   return (
-    <div className="pointer-events-none fixed bottom-1 right-1 z-40 flex flex-col items-end sm:bottom-3 sm:right-4 safe-pb animate-femi-pop">
-      {/* Minimal floating "Hello!" speech bubble */}
-      <div className="pointer-events-auto relative mb-1 mr-6 flex items-center gap-1.5 rounded-full border border-gold/40 bg-white/95 px-3.5 py-1.5 shadow-[0_10px_25px_-6px_rgba(44,24,16,0.28)] backdrop-blur-xs">
-        <span className="font-serif text-sm font-bold text-[#2C1810] sm:text-base">
-          Hello! 👋
-        </span>
+    <div className="pointer-events-none fixed bottom-1 right-1 z-40 sm:bottom-3 sm:right-4 safe-pb animate-femi-pop">
+      <div className="group relative">
         <button
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Hide Femi"
-          className="ml-0.5 rounded-full p-0.5 text-stone-400 transition-colors hover:bg-stone-100 hover:text-[#2C1810]"
+          className="pointer-events-auto absolute right-2 top-1 z-10 rounded-full bg-white/80 p-1 text-stone-500 opacity-0 shadow-xs backdrop-blur-xs transition-opacity duration-200 hover:bg-white hover:text-[#2C1810] group-hover:opacity-100 focus:opacity-100"
         >
-          <X className="h-3 w-3" />
+          <X className="h-3.5 w-3.5" />
         </button>
 
-        {/* Speech bubble pointer */}
-        <span
-          className="absolute -bottom-1.5 right-6 h-3 w-3 rotate-45 border-b border-r border-gold/40 bg-white"
-          aria-hidden="true"
+        <img
+          src="/images/femi-anim.webp"
+          alt="Femi mascot"
+          className="pointer-events-none h-36 w-auto select-none object-contain drop-shadow-[0_12px_18px_rgba(44,24,16,0.28)] sm:h-48"
         />
       </div>
-
-      {/* Pure transparent animated Femi character — zero background box */}
-      <img
-        src="/images/femi-anim.webp"
-        alt="Femi waving hello"
-        className="pointer-events-none h-36 w-auto select-none object-contain drop-shadow-[0_12px_18px_rgba(44,24,16,0.28)] sm:h-48"
-      />
     </div>
   )
 }
