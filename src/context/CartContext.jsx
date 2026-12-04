@@ -43,7 +43,7 @@ export function CartProvider({ children }) {
   // Preload flying Femi animation so button click plays immediately
   useEffect(() => {
     const img = new window.Image()
-    img.src = '/images/femi-fly.webp'
+    img.src = '/images/femi-fly.webp?v=2'
 
     return () => {
       timersRef.current.forEach((id) => window.clearTimeout(id))
@@ -120,7 +120,7 @@ export function CartProvider({ children }) {
       commitAddToCart(product, quantity)
       window.dispatchEvent(new Event('fem10_cart_landed'))
       setFlyingJobs((prev) => prev.filter((j) => j.id !== job.id))
-    }, 1850)
+    }, 1450)
     timersRef.current.push(timerId)
   }
 
