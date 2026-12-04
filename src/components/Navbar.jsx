@@ -141,7 +141,7 @@ function Navbar() {
       {/* Mobile drawer */}
       <div
         className={[
-          'fixed inset-0 z-40 md:hidden transition-opacity duration-300',
+          'fixed inset-0 z-[60] md:hidden transition-opacity duration-300',
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
         ].join(' ')}
       >

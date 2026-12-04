@@ -176,7 +176,7 @@ function FemiMascot() {
 
   return (
     <div
-      className={`pointer-events-none fixed z-[55] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${spot.positionClass}`}
+      className={`pointer-events-none fixed z-[45] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${spot.positionClass}`}
       style={{
         transform: visibleNow ? spot.visibleTransform : spot.hiddenTransform,
       }}
