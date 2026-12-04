@@ -24,11 +24,11 @@
   @keyframes femi-pop {
     from {
       opacity: 0;
-      transform: translate(2rem, 2.5rem) scale(0.75);
+      transform: translateX(-110%);
     }
     to {
       opacity: 1;
-      transform: translate(0, 0) scale(1);
+      transform: translateX(0);
     }
   }
 
