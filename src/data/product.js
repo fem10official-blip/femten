@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = '923027727778'
+export const WHATSAPP_NUMBER = '923296000673'
 
 export const MAIN_PRODUCT = {
   id: 'fem10-shampoo',
