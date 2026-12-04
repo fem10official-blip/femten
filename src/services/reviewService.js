@@ -51,6 +51,39 @@ export async function getReviewsByProduct(productId) {
   return loadLocalReviews().filter((r) => r.productId === productId)
 }
 
+export async function getFeaturedReviews(limit = 8) {
+  try {
+    const { data, error } = await supabase
+      .from('reviews')
+      .select('*')
+      .gte('rating', 4)
+      .order('rating', { ascending: false })
+      .order('created_at', { ascending: false })
+      .limit(limit)
+
+    if (!error && Array.isArray(data) && data.length > 0) {
+      return data.map(formatDbReview)
+    }
+
+    const fallbackQuery = await supabase
+      .from('reviews')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(limit)
+
+    if (!fallbackQuery.error && Array.isArray(fallbackQuery.data)) {
+      return fallbackQuery.data.map(formatDbReview)
+    }
+  } catch (err) {
+    console.warn('Supabase featured reviews fetch failed, falling back to local cache:', err)
+  }
+
+  return loadLocalReviews()
+    .slice()
+    .sort((a, b) => Number(b.rating) - Number(a.rating))
+    .slice(0, limit)
+}
+
 export async function getReviewCounts() {
   try {
     const { data, error } = await supabase.from('reviews').select('product_id')
