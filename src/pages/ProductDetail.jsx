@@ -354,7 +354,7 @@ function ProductDetailContent({ product }) {
             <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-cream/70 p-3.5 text-xs text-stone-700">
               <div className="flex items-center gap-2">
                 <Truck className="h-4 w-4 shrink-0 text-gold" />
-                <span>Cash on Delivery All Over Pakistan</span>
+                <span>Cash on Delivery (Rs. 200 Delivery)</span>
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-gold" />

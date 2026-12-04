@@ -4,6 +4,8 @@ export async function sendOrderConfirmationEmail(order) {
   const itemsSummary = order.items
     .map((item) => `${item.title} x${item.quantity} (Rs. ${item.price * item.quantity})`)
     .join(', ')
+  const itemsSubtotal = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const deliveryFee = order.deliveryFee ?? Math.max(0, (order.totalPrice || 0) - itemsSubtotal)
 
   const formattedDate = new Date(order.createdAt).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -21,6 +23,8 @@ Thank you for your order with Femten! Your order #${order.id} has been received 
 
 Order Summary:
 • Items: ${itemsSummary}
+• Subtotal: Rs. ${itemsSubtotal}
+• Delivery Charges: Rs. ${deliveryFee}
 • Total Amount: Rs. ${order.totalPrice} (Cash on Delivery)
 • Delivery Address: ${order.customer.address}, ${order.customer.city}
 • Contact Phone: ${order.customer.phone}
@@ -54,7 +58,13 @@ Femten Care Team`
               )
               .join('')}
           </ul>
-          <p style="font-size: 16px; font-weight: bold; color: #2C1810; margin: 12px 0 0 0;">
+          <p style="font-size: 14px; color: #554D43; margin: 10px 0 4px 0;">
+            Subtotal: Rs. ${itemsSubtotal}
+          </p>
+          <p style="font-size: 14px; color: #554D43; margin: 0 0 8px 0;">
+            Delivery Charges: Rs. ${deliveryFee}
+          </p>
+          <p style="font-size: 16px; font-weight: bold; color: #2C1810; margin: 8px 0 0 0;">
             Total Payable: Rs. ${order.totalPrice} <span style="font-size: 12px; font-weight: normal; color: #786C5E;">(Cash on Delivery)</span>
           </p>
         </div>

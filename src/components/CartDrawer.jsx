@@ -28,6 +28,8 @@ function CartDrawer() {
     removeFromCart,
     updateQuantity,
     totalItems,
+    subtotalPrice,
+    deliveryFee,
     totalPrice,
     clearCart,
     drawerStep,
@@ -105,6 +107,8 @@ function CartDrawer() {
           notes: formData.notes.trim(),
         },
         items: [...items],
+        subtotalPrice,
+        deliveryFee,
         totalPrice,
         paymentMethod: 'Cash on Delivery (COD)',
       })
@@ -351,6 +355,10 @@ function CartDrawer() {
                     <Truck className="h-3.5 w-3.5 text-gold" /> Cash on Delivery (COD)
                   </span>
                 </div>
+                <div className="flex items-center justify-between text-xs text-stone-600 mb-1">
+                  <span>Delivery Charges:</span>
+                  <span className="font-semibold text-[#2C1810]">Rs. {deliveryFee}</span>
+                </div>
                 <div className="flex items-center justify-between text-xs text-stone-600">
                   <span>Estimated Delivery:</span>
                   <span className="font-medium text-stone-800">2-4 Working Days</span>
@@ -398,6 +406,14 @@ function CartDrawer() {
                 <p className="text-stone-700">
                   <strong>Items:</strong> {lastPlacedOrder.items.map((i) => `${i.title} x${i.quantity}`).join(', ')}
                 </p>
+                <div className="flex justify-between text-stone-600">
+                  <span>Subtotal:</span>
+                  <span>Rs. {lastPlacedOrder.subtotalPrice ?? Math.max(0, lastPlacedOrder.totalPrice - (lastPlacedOrder.deliveryFee ?? 200))}</span>
+                </div>
+                <div className="flex justify-between text-stone-600">
+                  <span>Delivery Charges:</span>
+                  <span>Rs. {lastPlacedOrder.deliveryFee ?? 200}</span>
+                </div>
                 <div className="border-t border-stone-100 pt-2 flex justify-between font-bold text-sm text-[#2C1810]">
                   <span>Total Payable:</span>
                   <span>Rs. {lastPlacedOrder.totalPrice} (COD)</span>
@@ -418,9 +434,19 @@ function CartDrawer() {
         {/* Footer Actions */}
         {drawerStep === 'cart' && items.length > 0 && (
           <div className="border-t border-stone-200 px-5 py-4 safe-pb bg-cream">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-sm font-medium text-stone-600">Total</span>
-              <span className="text-xl font-bold text-[#2C1810]">Rs. {totalPrice}</span>
+            <div className="mb-3 space-y-1.5 text-sm">
+              <div className="flex items-center justify-between text-stone-600">
+                <span>Subtotal</span>
+                <span>Rs. {subtotalPrice}</span>
+              </div>
+              <div className="flex items-center justify-between text-stone-600">
+                <span>Delivery Charges</span>
+                <span>Rs. {deliveryFee}</span>
+              </div>
+              <div className="flex items-center justify-between border-t border-stone-200/80 pt-2">
+                <span className="font-semibold text-[#2C1810]">Total</span>
+                <span className="text-xl font-bold text-[#2C1810]">Rs. {totalPrice}</span>
+              </div>
             </div>
             <button
               type="button"
@@ -441,9 +467,19 @@ function CartDrawer() {
 
         {drawerStep === 'checkout' && (
           <div className="border-t border-stone-200 px-5 py-4 safe-pb bg-cream">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-sm font-medium text-stone-600">Total Payable:</span>
-              <span className="text-lg font-bold text-[#2C1810]">Rs. {totalPrice}</span>
+            <div className="mb-3 space-y-1 text-xs">
+              <div className="flex items-center justify-between text-stone-600">
+                <span>Items Subtotal:</span>
+                <span>Rs. {subtotalPrice}</span>
+              </div>
+              <div className="flex items-center justify-between text-stone-600">
+                <span>Delivery Charges:</span>
+                <span>Rs. {deliveryFee}</span>
+              </div>
+              <div className="flex items-center justify-between border-t border-stone-200/80 pt-1.5 text-sm">
+                <span className="font-semibold text-[#2C1810]">Total Payable:</span>
+                <span className="text-lg font-bold text-[#2C1810]">Rs. {totalPrice}</span>
+              </div>
             </div>
             <button
               type="submit"

@@ -1,4 +1,5 @@
 export const WHATSAPP_NUMBER = '923296000673'
+export const DELIVERY_FEE = 200
 
 export const MAIN_PRODUCT = {
   id: 'fem10-shampoo',
@@ -85,12 +86,16 @@ export function openWhatsAppOrder(items) {
   const lines = items.map(
     (item) => `• ${item.title} x${item.quantity} — Rs. ${item.price * item.quantity}`
   )
-  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const deliveryFee = items.length > 0 ? DELIVERY_FEE : 0
+  const total = subtotal + deliveryFee
   const message = [
     'Hello Femten! I want to place an order:',
     '',
     ...lines,
     '',
+    `Subtotal: Rs. ${subtotal}`,
+    `Delivery Charges: Rs. ${deliveryFee}`,
     `Total: Rs. ${total}`,
     '',
     'Please confirm availability. Thank you!',

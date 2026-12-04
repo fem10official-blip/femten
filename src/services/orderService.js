@@ -4,12 +4,17 @@ const ORDERS_STORAGE_KEY = 'fem10_orders'
 const EMAIL_LOGS_STORAGE_KEY = 'fem10_email_logs'
 
 function formatDbOrder(row) {
+  const items = row.items || []
+  const itemsSubtotal = items.reduce((sum, i) => sum + Number(i.price || 0) * Number(i.quantity || 0), 0)
+  const totalPrice = Number(row.total_price) || 0
   return {
     id: row.id,
     createdAt: row.created_at,
     customer: row.customer || {},
-    items: row.items || [],
-    totalPrice: Number(row.total_price) || 0,
+    items,
+    subtotalPrice: itemsSubtotal,
+    deliveryFee: Math.max(0, totalPrice - itemsSubtotal),
+    totalPrice,
     paymentMethod: row.payment_method || 'Cash on Delivery (COD)',
     status: row.status || 'Pending',
   }
@@ -57,6 +62,8 @@ export async function saveOrder(orderInput) {
       notes: orderInput.customer?.notes || '',
     },
     items: orderInput.items || [],
+    subtotalPrice: orderInput.subtotalPrice ?? 0,
+    deliveryFee: orderInput.deliveryFee ?? 0,
     totalPrice: orderInput.totalPrice || 0,
     paymentMethod: orderInput.paymentMethod || 'Cash on Delivery (COD)',
     status: orderInput.status || 'Pending',

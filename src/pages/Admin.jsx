@@ -560,6 +560,12 @@ function Admin() {
                           ))}
                         </ul>
 
+                        {Number(order.deliveryFee) > 0 && (
+                          <div className="mt-2 flex items-center justify-between text-xs text-stone-500">
+                            <span>Delivery Charges</span>
+                            <span>Rs. {order.deliveryFee}</span>
+                          </div>
+                        )}
                         <div className="mt-3 flex items-center justify-between border-t border-stone-100 pt-2 text-xs">
                           <span className="text-stone-500">Payment: {order.paymentMethod}</span>
                           <span className="text-sm font-bold text-[#2C1810]">

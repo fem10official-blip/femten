@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { getProductById } from '../data/product'
+import { DELIVERY_FEE, getProductById } from '../data/product'
 import { trackPixelEvent } from '../services/metaPixel'
 
 const CartContext = createContext(null)
@@ -157,10 +157,13 @@ export function CartProvider({ children }) {
     [items]
   )
 
-  const totalPrice = useMemo(
+  const subtotalPrice = useMemo(
     () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
     [items]
   )
+
+  const deliveryFee = items.length > 0 ? DELIVERY_FEE : 0
+  const totalPrice = subtotalPrice + deliveryFee
 
   const closeCart = () => {
     setIsOpen(false)
@@ -190,6 +193,8 @@ export function CartProvider({ children }) {
     updateQuantity,
     clearCart,
     totalItems,
+    subtotalPrice,
+    deliveryFee,
     totalPrice,
     flyingJobs,
   }

@@ -40,6 +40,8 @@ export default async function handler(req, res) {
     const items = orderData.items || []
     const orderId = orderData.id || `FEM-${Date.now().toString().slice(-6)}`
     const totalPrice = orderData.totalPrice || 0
+    const itemsSubtotal = items.reduce((sum, i) => sum + Number(i.price || 0) * Number(i.quantity || 0), 0)
+    const deliveryFee = orderData.deliveryFee ?? Math.max(0, totalPrice - itemsSubtotal)
 
     // 1. Send Alert Email to Official Femten Email & Store Owner
     const adminMailPromise = transporter.sendMail({
@@ -73,6 +75,8 @@ export default async function handler(req, res) {
               <ul style="padding-left: 20px; line-height: 1.8;">
                 ${items.map((i) => `<li><strong>${i.title}</strong> &times; ${i.quantity} &mdash; Rs. ${i.price * i.quantity}</li>`).join('')}
               </ul>
+              <p style="margin: 6px 0; font-size: 14px; color: #554D43;">Subtotal: Rs. ${itemsSubtotal}</p>
+              <p style="margin: 4px 0 10px 0; font-size: 14px; color: #554D43;">Delivery Charges: Rs. ${deliveryFee}</p>
               <div style="border-top: 1px solid #EFEAE2; padding-top: 10px; font-size: 18px; font-weight: bold; color: #2C1810;">
                 Total Payable: Rs. ${totalPrice} (Cash on Delivery)
               </div>
@@ -112,6 +116,8 @@ export default async function handler(req, res) {
                 <ul style="padding-left: 20px; line-height: 1.8;">
                   ${items.map((i) => `<li><strong>${i.title}</strong> &times; ${i.quantity} &mdash; Rs. ${i.price * i.quantity}</li>`).join('')}
                 </ul>
+                <p style="font-size: 14px; color: #555; margin: 6px 0 2px 0;">Subtotal: Rs. ${itemsSubtotal}</p>
+                <p style="font-size: 14px; color: #555; margin: 0 0 8px 0;">Delivery Charges: Rs. ${deliveryFee}</p>
                 <p style="font-size: 16px; font-weight: bold; margin: 10px 0 0 0;">Total Payable: Rs. ${totalPrice} (Cash on Delivery)</p>
               </div>
               <p style="font-size: 13px; color: #555;"><strong>Delivery Address:</strong> ${customer.address || ''}, ${customer.city || ''}</p>
